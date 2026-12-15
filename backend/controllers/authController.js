@@ -55,11 +55,16 @@ export const sendOtp = async (req, res) => {
       </div>
     `;
 
-    await sendEmail({
-      email,
-      subject: 'Medcii Registration - Verification Code',
-      html,
-    });
+    try {
+      await sendEmail({
+        email,
+        subject: 'Medcii Registration - Verification Code',
+        html,
+      });
+    } catch (emailErr) {
+      await EmailOTP.deleteMany({ email });
+      throw emailErr;
+    }
 
     res.status(200).json({ message: 'OTP sent successfully' });
   } catch (error) {
