@@ -101,14 +101,14 @@ const AdminTokenReview = () => {
           onClick={() => handleConfirm('verified')}
           className="px-5 py-2.5 rounded-lg bg-green-600 text-white font-semibold hover:bg-green-700 disabled:opacity-50"
         >
-          Confirm VERIFY DOCTOR
+          CONFIRM APPROVAL
         </button>
         <button
           disabled={submitting}
           onClick={() => handleConfirm('rejected')}
           className="px-5 py-2.5 rounded-lg bg-red-600 text-white font-semibold hover:bg-red-700 disabled:opacity-50"
         >
-          Confirm DON'T VERIFY
+          CONFIRM REJECTION
         </button>
       </div>
     </div>

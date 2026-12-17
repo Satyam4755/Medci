@@ -21,13 +21,15 @@ const sendEmail = async (options) => {
         }
       ],
       subject: options.subject,
-      htmlContent: options.html
+      htmlContent: options.html,
+      ...(options.attachments?.length ? { attachment: options.attachments } : {}),
     };
 
     const response = await axios.post(
       'https://api.brevo.com/v3/smtp/email',
       data,
       {
+        timeout: 15000,
         headers: {
           'api-key': process.env.BREVO_API_KEY,
           'Content-Type': 'application/json',
