@@ -37,6 +37,7 @@ import PotentialPatients from './pages/Doctor/PotentialPatients';
 
 // Admin Pages
 import AdminVerification from './pages/Admin/AdminVerification';
+import AdminTokenReview from './pages/Admin/AdminTokenReview';
 const AdminHome = () => <Layout><div className="text-foreground text-2xl">Admin Dashboard Coming Soon</div></Layout>;
 
 function App() {
@@ -79,6 +80,7 @@ function App() {
           <Route path="/doctor/map" element={<ProtectedRoute allowedRoles={['Doctor']}><PageTransition><Layout><PotentialPatients /></Layout></PageTransition></ProtectedRoute>} />
 
           {/* Admin Routes */}
+          <Route path="/admin/verification/review" element={<ProtectedRoute allowedRoles={['Admin']}><PageTransition><Layout><AdminTokenReview /></Layout></PageTransition></ProtectedRoute>} />
           <Route path="/admin/verifications" element={<ProtectedRoute allowedRoles={['Admin']}><PageTransition><Layout><AdminVerification /></Layout></PageTransition></ProtectedRoute>} />
           <Route path="/admin/*" element={<ProtectedRoute allowedRoles={['Admin']}><PageTransition><Layout><AdminHome /></Layout></PageTransition></ProtectedRoute>} />
         </Routes>

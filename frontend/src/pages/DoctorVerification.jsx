@@ -33,6 +33,13 @@ const DoctorVerification = () => {
     const file = e.target.files[0];
     if (!file) return;
 
+    // Validate file type (PDF, JPG, PNG)
+    const allowedTypes = ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png'];
+    if (!allowedTypes.includes(file.type)) {
+      toast.error('Only PDF, JPG, and PNG files are allowed');
+      return;
+    }
+
     // Validate size (5MB max)
     if (file.size > 5 * 1024 * 1024) {
       toast.error('File size must be less than 5MB');
@@ -47,6 +54,8 @@ const DoctorVerification = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    e.stopPropagation();
+    if (isSubmitting) return;
     if (!documents.governmentId || !documents.medicalRegistration || !documents.qualificationCertificate) {
       toast.error('Please upload all required documents.');
       return;
@@ -66,7 +75,6 @@ const DoctorVerification = () => {
       
       const config = {
         headers: {
-          'Content-Type': 'multipart/form-data',
           Authorization: `Bearer ${token}`,
         },
       };

@@ -19,7 +19,7 @@ export const scanDocument = async (imageUrl, documentType, expectedName = "Dr. E
   let fileSize = 0;
   try {
     // Basic heuristic: check file size to simulate resolution check
-    const response = await axios.head(imageUrl);
+    const response = await axios.head(imageUrl, { timeout: 5000 });
     fileSize = parseInt(response.headers['content-length'] || '0', 10);
   } catch (err) {
     console.warn(`[OCR SERVICE] Failed to fetch image metadata: ${err.message}`);
