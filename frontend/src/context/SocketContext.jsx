@@ -9,8 +9,10 @@ export const SocketProvider = ({ children }) => {
   const { user } = useContext(AuthContext);
 
   useEffect(() => {
-    if (user) {
+    if (user?._id) {
       const newSocket = io(import.meta.env.VITE_API_URL || 'http://localhost:5006', {
+        withCredentials: true,
+        transports: ['websocket', 'polling'],
         query: {
           userId: user._id,
           role: user.role,
@@ -21,12 +23,12 @@ export const SocketProvider = ({ children }) => {
 
       return () => newSocket.close();
     } else {
-      if (socket) {
-        socket.close();
-        setSocket(null);
-      }
+      setSocket((prev) => {
+        if (prev) prev.close();
+        return null;
+      });
     }
-  }, [user]);
+  }, [user?._id, user?.role]);
 
   return (
     <SocketContext.Provider value={socket}>

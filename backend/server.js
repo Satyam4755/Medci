@@ -20,12 +20,19 @@ connectDB();
 // Initialize scheduled tasks
 initCronJobs();
 
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://medcii.onrender.com',
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
 const app = express();
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
   cors: {
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    origin: allowedOrigins,
     methods: ['GET', 'POST'],
+    credentials: true,
   },
 });
 
@@ -38,12 +45,6 @@ app.get("/server-ip", async (req, res) => {
   res.json(data);
 });
 // Middleware
-const allowedOrigins = [
-  'http://localhost:5173',
-  'https://medcii.onrender.com',
-  process.env.FRONTEND_URL,
-].filter(Boolean);
-
 app.use(
   cors({
     origin: (origin, callback) => {
