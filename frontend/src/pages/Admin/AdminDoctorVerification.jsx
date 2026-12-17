@@ -96,6 +96,11 @@ const AdminDoctorVerification = () => {
       toast.success(data.message);
       setConfirmAction(null);
       setRejectionReason('');
+      setPendingList((prev) => {
+        const remaining = prev.filter((item) => item._id !== selected._id);
+        setSelected(remaining[0] || null);
+        return remaining;
+      });
       fetchPending();
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to record decision');

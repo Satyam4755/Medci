@@ -302,7 +302,6 @@ const applyAdminDecision = async ({ userId, decision, rejectionReason, adminId }
           'verification.overallConfidence': verification.overallConfidence,
         },
         $setOnInsert: {
-          user: userId,
           qualification: 'MBBS',
           experience: 0,
           feeRange: { min: 500, max: 1000 },
@@ -340,7 +339,8 @@ export const reviewVerification = async (req, res) => {
     });
     return res.status(result.status).json(result.body);
   } catch (error) {
-    return res.status(500).json({ message: 'Server error' });
+    console.error('reviewVerification error:', error);
+    return res.status(500).json({ message: error.message || 'Server error' });
   }
 };
 
@@ -366,7 +366,8 @@ export const reviewVerificationByToken = async (req, res) => {
     });
     return res.status(result.status).json(result.body);
   } catch (error) {
-    return res.status(500).json({ message: 'Server error' });
+    console.error('reviewVerification error:', error);
+    return res.status(500).json({ message: error.message || 'Server error' });
   }
 };
 
